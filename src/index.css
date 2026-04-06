@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-[#0a0a0a] text-white;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-white/10 rounded-full hover:bg-white/20 transition-colors;
+  }
+}
+
+.glass {
+  @apply backdrop-blur-xl bg-white/5 border border-white/10 shadow-2xl;
+}
+
+.prose pre {
+  @apply bg-black/40 border border-white/10 rounded-xl p-4 my-4 overflow-x-auto;
+}
+
+.prose code {
+  @apply bg-white/10 px-1.5 py-0.5 rounded text-indigo-300 font-mono text-xs;
+}
+
+.prose p {
+  @apply mb-4 last:mb-0;
+}
+

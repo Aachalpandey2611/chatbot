@@ -1,0 +1,75 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with role-based access control.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["admin", "user"], "description": "User role: admin or user" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Document": {
+      "title": "Document",
+      "description": "Metadata for uploaded documents.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "description": "File name" },
+        "type": { "type": "string", "description": "File type (pdf, excel, json, text)" },
+        "uploadedAt": { "type": "string", "format": "date-time" },
+        "uploadedBy": { "type": "string", "description": "UID of the admin who uploaded" },
+        "status": { "type": "string", "enum": ["processing", "indexed", "error"] }
+      },
+      "required": ["name", "type", "uploadedAt", "uploadedBy", "status"]
+    },
+    "Chunk": {
+      "title": "Chunk",
+      "description": "A chunk of text from a document with its embedding.",
+      "type": "object",
+      "properties": {
+        "docId": { "type": "string", "description": "ID of the parent document" },
+        "content": { "type": "string", "description": "The text content of the chunk" },
+        "embedding": { "type": "array", "items": { "type": "number" }, "description": "Vector embedding" },
+        "metadata": { "type": "object", "description": "Source citations (page, section, etc.)" }
+      },
+      "required": ["docId", "content", "embedding"]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "A single message in a conversation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "sources": { "type": "array", "items": { "type": "object" }, "description": "Citations for assistant responses" }
+      },
+      "required": ["userId", "role", "content", "timestamp"]
+    },
+    "Feedback": {
+      "title": "Feedback",
+      "description": "User feedback on assistant responses.",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["like", "dislike"] },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatId", "userId", "type", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": { "schema": "User", "description": "User profiles" },
+    "/documents/{docId}": { "schema": "Document", "description": "Uploaded documents" },
+    "/chunks/{chunkId}": { "schema": "Chunk", "description": "Document chunks and embeddings" },
+    "/chats/{chatId}": { "schema": "Chat", "description": "Conversation history" },
+    "/feedback/{feedbackId}": { "schema": "Feedback", "description": "User feedback" }
+  }
+}

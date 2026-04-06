@@ -1,0 +1,8 @@
+{
+  "name": "NexusRAG - Enterprise AI Chatbot",
+  "description": "A production-ready RAG chatbot system for intelligent document querying with source citations, role-based access, and real-time indexing.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
